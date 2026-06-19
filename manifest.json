@@ -1,0 +1,26 @@
+{
+  "name": "JT Petron Station POS",
+  "short_name": "JT Petron",
+  "description": "JT Petron Station point-of-sale \u2014 multi-branch fuel, lubricants, LPG and accessories with cart, VAT, inventory and reports.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04122e",
+  "theme_color": "#0a2a6b",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
