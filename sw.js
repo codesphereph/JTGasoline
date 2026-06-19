@@ -1,5 +1,5 @@
-// JT Petron Station POS - Service Worker
-const CACHE_NAME = 'jt-petron-pos-v1';
+// JT Petron Station POS — Service Worker (app shell cache)
+const CACHE_NAME = 'jt-petron-pos-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -12,12 +12,7 @@ const ASSETS = [
 
 self.addEventListener('install', function(event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      // addAll fails the whole install if any asset 404s; add individually.
-      return Promise.all(ASSETS.map(function(url) {
-        return cache.add(url).catch(function(){ /* ignore missing asset */ });
-      }));
-    })
+    caches.open(CACHE_NAME).then(function(cache) { return cache.addAll(ASSETS); })
   );
   self.skipWaiting();
 });
@@ -35,11 +30,8 @@ self.addEventListener('activate', function(event) {
 });
 
 self.addEventListener('fetch', function(event) {
-  // Only serve the local app shell from cache. Never cache the Apps Script
-  // app (it must always be live) or any cross-origin request.
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) {
-    return;
-  }
+  // Only cache same-origin shell files. Never intercept the Apps Script app or other cross-origin calls.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then(function(response) {
       return response || fetch(event.request);
